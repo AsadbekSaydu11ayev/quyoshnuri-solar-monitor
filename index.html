@@ -506,63 +506,45 @@
     <div class="card modal-card">
       <div class="modal-header">
         <div>
-          <span class="chip">Yangi qurilma</span>
-          <h3 id="add-modal-title">Yangi inverter ulash</h3>
+          <span class="chip">Avtomatik ulash</span>
+          <h3 id="add-modal-title">Inverter hisobini ulash</h3>
+          <p class="muted-text">Faqat login va parolni kiriting — hisobingizdagi barcha inverterlar avtomatik aniqlanadi.</p>
         </div>
         <button type="button" class="btn btn-secondary btn-icon" id="close-add-modal" aria-label="Yopish">
           ✕
         </button>
       </div>
       <form id="add-inverter-form" class="login-form">
-        <div class="form-row">
-          <div class="form-group">
-            <label for="new-brand">Inverter brendi</label>
-            <select id="new-brand" required>
-              <option value="SmartClient (ShineMonitor)">SmartClient (ShineMonitor)</option>
-              <option value="Huawei SUN2000">Huawei SUN2000</option>
-              <option value="Deye SUN-SG04">Deye SUN-SG04</option>
-              <option value="Growatt SPH">Growatt SPH</option>
-              <option value="Fronius Symo GEN24">Fronius Symo GEN24</option>
-              <option value="SMA Sunny Tripower">SMA Sunny Tripower</option>
-              <option value="Victron MultiPlus-II">Victron MultiPlus-II</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="new-type">Turi</label>
-            <select id="new-type" required>
-              <option value="Gibrid">Gibrid</option>
-              <option value="Tarmoqli">Tarmoqli</option>
-              <option value="Avtonom">Avtonom</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="new-serial">Seriya raqami</label>
-            <input type="text" id="new-serial" placeholder="Masalan: INV-2026-099" required>
-          </div>
-          <div class="form-group">
-            <label for="new-power">Nominal quvvat (kW)</label>
-            <input type="number" id="new-power" min="1" max="500" step="0.5" value="15" required>
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="new-inv-login">Inverter logini</label>
-            <input type="text" id="new-inv-login" placeholder="Masalan: huawei_uy" required>
-          </div>
-          <div class="form-group">
-            <label for="new-inv-pass">Inverter paroli</label>
-            <input type="password" id="new-inv-pass" placeholder="Kamida 4 ta belgi" required>
-          </div>
-        </div>
         <div class="form-group">
-          <label for="new-location">O'rnatilgan manzil</label>
-          <input type="text" id="new-location" placeholder="Masalan: Toshkent, Yunusobod filiali" required>
+          <label for="new-brand">Inverter tizimi / Brendi</label>
+          <select id="new-brand" required>
+            <option value="SmartClient (ShineMonitor)">SmartClient (ShineMonitor)</option>
+            <option value="Huawei SUN2000">Huawei SUN2000 (FusionSolar)</option>
+            <option value="Deye SUN-SG04">Deye (Solarman)</option>
+            <option value="Growatt SPH">Growatt (ShineServer)</option>
+            <option value="Fronius Symo GEN24">Fronius (Solar.web)</option>
+            <option value="SMA Sunny Tripower">SMA (Sunny Portal)</option>
+            <option value="Victron MultiPlus-II">Victron (VRM Portal)</option>
+          </select>
         </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="new-inv-login">Hisob logini</label>
+            <input type="text" id="new-inv-login" placeholder="Inverter ilovasidagi login" required>
+          </div>
+          <div class="form-group">
+            <label for="new-inv-pass">Hisob paroli</label>
+            <input type="password" id="new-inv-pass" placeholder="••••••••" required>
+          </div>
+        </div>
+        <div class="form-group" id="new-company-key-group">
+          <label for="new-company-key">Company Key (ixtiyoriy, SmartClient uchun)</label>
+          <input type="text" id="new-company-key" value="bnrl_frRFjEz8Mkn" placeholder="bnrl_frRFjEz8Mkn">
+        </div>
+        <div id="add-inverter-error" class="form-feedback" role="alert" hidden></div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" id="cancel-add-modal">Bekor qilish</button>
-          <button type="submit" class="btn btn-primary">Saqlash va ulash</button>
+          <button type="submit" class="btn btn-primary" id="add-inverter-submit-btn">Inverterlarni aniqlash va ulash</button>
         </div>
       </form>
     </div>

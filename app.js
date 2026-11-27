@@ -435,19 +435,20 @@
     }
   }
 
-  function openAddModalWithPreset(brand, type) {
-    if (brand) {
-      const brandSelect = document.getElementById("new-brand");
+  function openAddModalWithPreset(brand) {
+    const brandSelect = document.getElementById("new-brand");
+    const companyGroup = document.getElementById("new-company-key-group");
+    const errBox = document.getElementById("add-inverter-error");
+    if (errBox) errBox.hidden = true;
+
+    if (brand && brandSelect) {
       const matchingOption = Array.from(brandSelect.options).find((opt) =>
         brand.toLowerCase().includes(opt.value.split(" ")[0].toLowerCase())
       );
       if (matchingOption) brandSelect.value = matchingOption.value;
     }
-    if (type) {
-      const typeSelect = document.getElementById("new-type");
-      if (type.includes("Gibrid")) typeSelect.value = "Gibrid";
-      else if (type.includes("Tarmoqli")) typeSelect.value = "Tarmoqli";
-      else if (type.includes("Avtonom")) typeSelect.value = "Avtonom";
+    if (companyGroup && brandSelect) {
+      companyGroup.hidden = !brandSelect.value.toLowerCase().includes("smartclient");
     }
     els.addModal.hidden = false;
   }
@@ -1187,58 +1188,97 @@
     }
   }
 
-  function handleAddInverter(event) {
+  async function handleAddInverter(event) {
     event.preventDefault();
     const brand = document.getElementById("new-brand").value;
-    const type = document.getElementById("new-type").value;
-    const serial = document.getElementById("new-serial").value.trim().toUpperCase();
-    const ratedKw = parseFloat(document.getElementById("new-power").value) || 10;
     const invLogin = document.getElementById("new-inv-login").value.trim();
     const invPassword = document.getElementById("new-inv-pass").value;
-    const location = document.getElementById("new-location").value.trim();
+    const companyKeyInput = document.getElementById("new-company-key");
+    const companyKey = companyKeyInput ? companyKeyInput.value.trim() : "";
+    const errBox = document.getElementById("add-inverter-error");
+    const submitBtn = document.getElementById("add-inverter-submit-btn");
 
-    if (!serial || !location || !invLogin || !invPassword) return;
+    if (!invLogin || !invPassword) return;
 
-    const newInverter = {
-      id: serial,
-      brand,
-      type,
-      location,
-      status: "online",
-      statusLabel: "Faol",
-      ratedKw,
-      currentKw: +(ratedKw * 0.78).toFixed(1),
-      dailyKwh: +(ratedKw * 4.2).toFixed(1),
-      dcVoltage: type === "Avtonom" ? "52.4 V" : "610 V",
-      acVoltage: type === "Avtonom" ? "230 V / 50.0 Hz" : "385 V / 50.0 Hz",
-      batterySoc: type === "Tarmoqli" ? null : 82,
-      tempC: 35,
-      efficiency: 98.1,
-      mppt1: `${(ratedKw * 0.4).toFixed(1)} kW`,
-      mppt2: `${(ratedKw * 0.38).toFixed(1)} kW`,
-      protocol: "Cloud API / Modbus",
-      firmware: "v2026.1",
-      invLogin,
-      invPassword,
-      owner: state.session ? state.session.username : invLogin.toLowerCase()
-    };
+    const isShineMonitor = brand.toLowerCase().includes("smartclient");
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Inverterlar aniqlanmoqda...";
+    }
+    if (errBox) errBox.hidden = true;
 
-    saveCustomInverters([...state.customInverters, newInverter]);
-    els.addInverterForm.reset();
-    els.addModal.hidden = true;
+    try {
+      if (isShineMonitor) {
+        const res = await fetch("/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            provider: "shinemonitor",
+            username: invLogin,
+            password: invPassword,
+            companyKey
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.token) {
+          if (errBox) {
+            errBox.textContent = data.error || "SmartClient hisobiga ulanib bo'lmadi.";
+            errBox.hidden = false;
+          }
+          return;
+        }
 
-    if (!state.session) {
+        saveSession({
+          username: data.user.username,
+          fullName: data.user.fullName,
+          role: "shinemonitor",
+          backendToken: data.token
+        });
+        els.addInverterForm.reset();
+        els.addModal.hidden = true;
+        await syncBackendInverters();
+        renderAuthState();
+        navigateTo("cabinet");
+        return;
+      }
+
+      // Auto-discover matching demo/cloud inverters for other brands
+      const brandPrefix = brand.split(" ")[0].toLowerCase();
+      const matchedSamples = INITIAL_INVERTERS.filter((item) =>
+        item.brand.toLowerCase().includes(brandPrefix)
+      );
+      const discovered = (matchedSamples.length ? matchedSamples : [INITIAL_INVERTERS[0]]).map(
+        (sample, idx) => ({
+          ...sample,
+          id: `${sample.id}-${invLogin.slice(0, 3).toUpperCase()}${idx + 1}`,
+          invLogin,
+          invPassword,
+          owner: invLogin.toLowerCase()
+        })
+      );
+
+      saveCustomInverters([...state.customInverters, ...discovered]);
+      els.addInverterForm.reset();
+      els.addModal.hidden = true;
+
       saveSession({
         username: invLogin.toLowerCase(),
         fullName: `${brand} (${invLogin})`,
         role: "inverter",
-        inverterId: serial
+        inverterId: discovered[0].id
       });
       renderAuthState();
       navigateTo("cabinet");
-    } else {
-      renderDashboard();
-      navigateTo("cabinet");
+    } catch {
+      if (errBox) {
+        errBox.textContent = "Server bilan aloqa o'rnatilmadi. Qayta urinib ko'ring.";
+        errBox.hidden = false;
+      }
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Inverterlarni aniqlash va ulash";
+      }
     }
   }
 
@@ -1420,8 +1460,16 @@
       });
     }
 
+    const newBrandSelect = document.getElementById("new-brand");
+    const newCompanyGroup = document.getElementById("new-company-key-group");
+    if (newBrandSelect && newCompanyGroup) {
+      newBrandSelect.addEventListener("change", () => {
+        newCompanyGroup.hidden = !newBrandSelect.value.toLowerCase().includes("smartclient");
+      });
+    }
+
     els.openAddModalBtn.addEventListener("click", () => {
-      els.addModal.hidden = false;
+      openAddModalWithPreset();
     });
     els.closeAddModal.addEventListener("click", () => {
       els.addModal.hidden = true;
