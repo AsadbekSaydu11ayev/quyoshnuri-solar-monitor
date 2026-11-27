@@ -52,11 +52,30 @@ export class ShineMonitorProvider extends BaseProvider {
       throw new Error("SmartClient login va paroli kiritilishi shart");
     }
 
-    const key = (companyKey || this.defaultCompanyKey).trim();
-    const pwdSha1 = sha1(password);
-    const query = `action=authSource&usr=${encodeURIComponent(username)}&company-key=${encodeURIComponent(key)}&source=1`;
+    const keysToTry = companyKey
+      ? [companyKey.trim()]
+      : [this.defaultCompanyKey, "0123456789ABCDEF"];
 
-    const dat = await this.requestSigned(query, { pwdSha1 });
+    const pwdSha1 = sha1(password);
+    let dat = null;
+    let lastError = null;
+
+    for (const key of keysToTry) {
+      const query = `action=authSource&usr=${encodeURIComponent(username)}&company-key=${encodeURIComponent(key)}&source=1`;
+      try {
+        dat = await this.requestSigned(query, { pwdSha1 });
+        break;
+      } catch (err) {
+        lastError = err;
+        if (!String(err.message || "").includes("ERR_NOT_FOUND_USR")) {
+          throw err;
+        }
+      }
+    }
+
+    if (!dat) {
+      throw lastError || new Error("ShineMonitor hisobi topilmadi.");
+    }
     if (!dat.token || !dat.secret) {
       throw new Error("ShineMonitor token olinmadi. Login, parol yoki company-key ni tekshiring.");
     }
