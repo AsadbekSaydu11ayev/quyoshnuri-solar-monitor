@@ -54,7 +54,7 @@ export class ShineMonitorProvider extends BaseProvider {
 
     const key = (companyKey || this.defaultCompanyKey).trim();
     const pwdSha1 = sha1(password);
-    const query = `action=authSource&usr=${encodeURIComponent(username)}&company-key=${encodeURIComponent(key)}`;
+    const query = `action=authSource&usr=${encodeURIComponent(username)}&company-key=${encodeURIComponent(key)}&source=1`;
 
     const dat = await this.requestSigned(query, { pwdSha1 });
     if (!dat.token || !dat.secret) {
