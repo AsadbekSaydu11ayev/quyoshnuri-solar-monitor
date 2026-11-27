@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuyoshNuri — Quyosh Panellari va Inverterlar Monitoringi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Asosiy kontentga o'tish</a>
+
+  <div class="container">
+    <!-- Floating Header -->
+    <header class="site-header" role="banner">
+      <a href="#top" class="brand" aria-label="QuyoshNuri bosh sahifa">
+        <span class="icon-square" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+        </span>
+        <span class="brand-name">QuyoshNuri</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Asosiy navigatsiya">
+        <a href="#bosh-sahifa" class="nav-link is-active" data-nav="home">Bosh sahifa</a>
+        <a href="#inverterlar" class="nav-link" data-nav="types">Inverter turlari</a>
+        <a href="#tahlil" class="nav-link" data-nav="analytics">Tahlil va Daromad</a>
+        <a href="#kabinet" class="nav-link" data-nav="cabinet">Kabinet</a>
+        <button type="button" class="nav-link" id="open-support-nav-btn" style="border:none;background:transparent;cursor:pointer;">
+          Yordam / Aloqa
+        </button>
+      </nav>
+
+      <div class="header-right">
+        <button
+          type="button"
+          class="btn btn-secondary btn-icon"
+          id="theme-toggle-btn"
+          aria-label="Tungi rejimga o'tish"
+          title="Tungi / Kunduzgi rejim"
+        >
+          <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+        </button>
+        <div class="header-actions" id="header-actions">
+          <button type="button" class="btn btn-primary" id="header-login-btn">
+            Kabinetga kirish
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- VIEW 1: Bosh sahifa -->
+      <div class="page-view" data-view="home">
+        <!-- Hero Section -->
+        <section class="hero" id="top" aria-labelledby="hero-title">
+          <div class="hero-content">
+            <div class="eyebrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path>
+              </svg>
+              <span>Quyosh energetikasi va aqlli monitoring</span>
+            </div>
+            <h1 id="hero-title">
+              Quyosh panellari va <span class="gradient-text">barcha inverterlar</span>
+            </h1>
+            <p class="hero-subtitle">
+              Turli ishlab chiqaruvchilarning gibrid, tarmoqli va avtonom inverterlarini yagona kabinetda birlashtiring. Shaxsiy login va parol orqali kirib, real vaqtdagi barcha ko'rsatkichlar va daromadni kuzating.
+            </p>
+            <div class="hero-buttons">
+              <button type="button" class="btn btn-primary" id="hero-cta-btn">
+                Kabinetga kirish
+              </button>
+              <a href="#inverterlar" class="btn btn-secondary" data-nav-go="types">
+                Qo'llab-quvvatlanadigan turlar
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Key Statistics Section -->
+        <section class="section" aria-labelledby="stats-heading">
+          <h2 id="stats-heading" class="sr-only">Umumiy tizim ko'rsatkichlari</h2>
+          <div class="grid-3">
+            <article class="card stat-card">
+              <span class="icon-square" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path>
+                </svg>
+              </span>
+              <div class="stat-body">
+                <div class="stat-value">6+ tur</div>
+                <div class="stat-label">Inverter protokollari bilan to'liq moslik</div>
+              </div>
+            </article>
+
+            <article class="card stat-card">
+              <span class="icon-square" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="7" width="16" height="10" rx="2"></rect>
+                  <path d="M22 11v2"></path>
+                  <path d="M6 11v2"></path>
+                  <path d="M10 11v2"></path>
+                </svg>
+              </span>
+              <div class="stat-body">
+                <div class="stat-value">98.6%</div>
+                <div class="stat-label">O'rtacha konversiya samaradorligi</div>
+              </div>
+            </article>
+
+            <article class="card stat-card">
+              <span class="icon-square" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </span>
+              <div class="stat-body">
+                <div class="stat-value">24/7</div>
+                <div class="stat-label">Shifrlangan shaxsiy kabinet himoyasi</div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <!-- VIEW 2: Inverter turlari -->
+      <div class="page-view" data-view="types" hidden>
+        <section class="section section-first" id="inverter-types" aria-labelledby="types-heading">
+          <div class="section-header">
+            <div>
+              <div class="eyebrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                  <path d="M9 9h6v6H9z"></path>
+                  <path d="M9 1v3"></path>
+                  <path d="M15 1v3"></path>
+                  <path d="M9 20v3"></path>
+                  <path d="M15 20v3"></path>
+                </svg>
+                <span>Keng moslashuvchanlik</span>
+              </div>
+              <h2 id="types-heading" class="section-title">Qo'llab-quvvatlanadigan inverter turlari</h2>
+            </div>
+            <button type="button" class="btn btn-primary" id="types-add-btn">+ Yangi inverter ulash</button>
+          </div>
+
+          <div class="card toolbar-card">
+            <div class="filter-pills" role="group" aria-label="Inverter turini tanlash" id="types-filter-pills">
+              <button type="button" class="chip-btn is-active" data-type-filter="all">Barchasi</button>
+              <button type="button" class="chip-btn" data-type-filter="Gibrid">Gibrid</button>
+              <button type="button" class="chip-btn" data-type-filter="Tarmoqli">Tarmoqli</button>
+              <button type="button" class="chip-btn" data-type-filter="Avtonom">Avtonom</button>
+            </div>
+            <span class="muted-text">Kerakli inverterda "Ulash / Kiritish" tugmasini bosing</span>
+          </div>
+
+          <div class="grid-3" id="supported-types-grid">
+            <!-- Populated by app.js -->
+          </div>
+        </section>
+      </div>
+
+      <!-- VIEW 3: Tahlil va Daromad -->
+      <div class="page-view" data-view="analytics" hidden>
+        <section class="section section-first" aria-labelledby="analytics-heading">
+          <div class="section-header">
+            <div>
+              <div class="eyebrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+                <span>Moliyaviy va energetik tahlil</span>
+              </div>
+              <h2 id="analytics-heading" class="section-title">Diagrammalar va daromad hisoboti</h2>
+            </div>
+            <a href="#kabinet" class="btn btn-secondary" data-nav-go="cabinet">Inverterlar ro'yxati</a>
+          </div>
+
+          <div id="analytics-locked" class="card empty-state" hidden>
+            <h3>Tahlilni ko'rish uchun kabinetga kiring</h3>
+            <p class="muted-text" style="margin: 8px 0 20px;">
+              Kunlik, haftalik, oylik, yillik diagrammalar va daromad hisoblagichi shaxsiy kabinetga kirgandan so'ng ochiladi.
+            </p>
+            <a href="#kabinet" class="btn btn-primary" data-nav-go="cabinet">Kabinetga kirish</a>
+          </div>
+
+          <div id="analytics-content" hidden>
+            <!-- Inverter Selector Bar -->
+            <div class="card toolbar-card analytics-selector-card">
+              <span class="muted-text" style="font-weight: 600;">Tahlil manbai:</span>
+              <div class="filter-pills" role="group" aria-label="Inverterni tanlash" id="analytics-inverter-pills">
+                <!-- Populated by app.js -->
+              </div>
+            </div>
+
+            <!-- Tariff & Revenue Calculator Card -->
+            <div class="card tariff-card">
+              <div class="tariff-left">
+                <div class="eyebrow">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 6v12"></path>
+                    <path d="M15.5 9.5a3.5 3.5 0 0 0-7 0c0 2 7 2 7 4.5a3.5 3.5 0 0 1-7 0"></path>
+                  </svg>
+                  <span>Tarif va daromad hisoblagichi</span>
+                </div>
+                <div class="tariff-input-row">
+                  <label for="tariff-price-input">1 kWh narxi (so'm):</label>
+                  <input
+                    type="number"
+                    id="tariff-price-input"
+                    class="tariff-input"
+                    min="1"
+                    step="50"
+                    value="1000"
+                  >
+                </div>
+              </div>
+
+              <div class="revenue-pills" id="revenue-summary-pills">
+                <!-- Populated by app.js -->
+              </div>
+            </div>
+
+            <!-- Analytics & Charts Section -->
+            <div class="charts-grid">
+              <article class="card chart-card">
+                <div class="chart-header">
+                  <div>
+                    <h3 class="card-title" id="period-chart-title">Energiya va daromad dinamikasi</h3>
+                    <p class="muted-text" id="period-chart-subtitle">Tanlangan davr bo'yicha generatsiya (kWh) va daromad (so'm)</p>
+                  </div>
+                  <div class="filter-pills" role="group" aria-label="Vaqt davrini tanlash" id="period-tabs">
+                    <button type="button" class="chip-btn is-active" data-period="daily">Kunlik</button>
+                    <button type="button" class="chip-btn" data-period="weekly">Haftalik</button>
+                    <button type="button" class="chip-btn" data-period="monthly">Oylik</button>
+                    <button type="button" class="chip-btn" data-period="yearly">Yillik</button>
+                  </div>
+                </div>
+                <div class="chart-canvas-wrap" id="period-chart-container">
+                  <!-- SVG Bar Chart populated by app.js -->
+                </div>
+              </article>
+
+              <article class="card chart-card">
+                <div class="chart-header">
+                  <div>
+                    <h3 class="card-title">Inverterlar ulushi</h3>
+                    <p class="muted-text">Har bir qurilmaning umumiy ishlab chiqarishdagi hissasi</p>
+                  </div>
+                </div>
+                <div class="donut-layout" id="share-chart-container">
+                  <!-- SVG Donut Chart populated by app.js -->
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- VIEW 4: Kabinet (Login & Inverterlar) -->
+      <div class="page-view" data-view="cabinet" hidden>
+        <section class="section section-first" id="dashboard-section" aria-labelledby="dashboard-heading">
+          <div class="section-header">
+            <div>
+              <div class="eyebrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <span id="dashboard-eyebrow">Shaxsiy kabinet</span>
+              </div>
+              <h2 id="dashboard-heading" class="section-title">Inverterlar monitoring paneli</h2>
+            </div>
+            <div id="dashboard-top-actions"></div>
+          </div>
+
+          <!-- Logged-out View: Login Card -->
+          <div id="auth-gate" class="auth-gate">
+            <div class="card auth-card">
+              <div class="auth-intro">
+                <span class="icon-square icon-square-lg" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                    <polyline points="10 17 15 12 10 7"></polyline>
+                    <line x1="15" y1="12" x2="3" y2="12"></line>
+                  </svg>
+                </span>
+                <h3>Tizimga kirish</h3>
+                <p class="muted-text">
+                  Barcha ulangan quyosh inverterlari, kuchlanish, batareya zaryadi va kunlik generatsiya ma'lumotlarini ko'rish uchun login va parolingizni kiriting.
+                </p>
+
+                <div class="demo-accounts">
+                  <p class="demo-title">Tezkor sinov uchun demo hisoblar:</p>
+                  <div class="demo-buttons">
+                    <button type="button" class="chip-btn" data-demo-user="admin" data-demo-pass="solar2026">
+                      Admin (barcha inverterlar)
+                    </button>
+                    <button type="button" class="chip-btn" data-demo-user="operator" data-demo-pass="quyosh123">
+                      Operator (stansiya #1–3)
+                    </button>
+                  </div>
+                </div>
+
+                <div class="auth-extra-action">
+                  <button type="button" class="btn btn-secondary btn-full" id="auth-add-inverter-btn">
+                    + Yangi inverter kiritish (login/parol bilan)
+                  </button>
+                </div>
+                <div class="auth-extra-action">
+                  <button type="button" class="btn btn-secondary btn-full" id="auth-support-btn">
+                    Inverterni ulay olmadingizmi? Adminga yozish
+                  </button>
+                </div>
+              </div>
+
+              <form id="login-form" class="login-form" novalidate>
+                <div class="form-group">
+                  <label for="login-provider">Ulanish turi (Provayder)</label>
+                  <select id="login-provider" name="provider">
+                    <option value="shinemonitor">SmartClient / ShineMonitor (Real-time Cloud)</option>
+                    <option value="demo">Demo / Lokal hisob</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="login-username">Login (foydalanuvchi nomi)</label>
+                  <input
+                    type="text"
+                    id="login-username"
+                    name="username"
+                    autocomplete="username"
+                    placeholder="SmartClient yoki demo login"
+                    required
+                  >
+                </div>
+
+                <div class="form-group">
+                  <label for="login-password">Parol</label>
+                  <input
+                    type="password"
+                    id="login-password"
+                    name="password"
+                    autocomplete="current-password"
+                    placeholder="••••••••"
+                    required
+                  >
+                </div>
+
+                <div class="form-group" id="company-key-group">
+                  <label for="login-company-key">Company Key (ixtiyoriy, standart tayyor)</label>
+                  <input
+                    type="text"
+                    id="login-company-key"
+                    name="companyKey"
+                    value="bnrl_frRFjEz8Mkn"
+                    placeholder="bnrl_frRFjEz8Mkn"
+                  >
+                </div>
+
+                <div id="login-error" class="form-feedback" role="alert" hidden></div>
+
+                <button type="submit" class="btn btn-primary btn-full" id="login-submit-btn">
+                  Kabinetga kirish
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Logged-in View: Full Inverter Dashboard -->
+          <div id="protected-dashboard" hidden>
+            <!-- Live Summary Strip -->
+            <div class="grid-3 summary-grid" id="live-summary-grid">
+              <!-- Populated by app.js -->
+            </div>
+
+            <!-- Filter & Search Controls -->
+            <div class="card toolbar-card">
+              <div class="filter-pills" role="group" aria-label="Inverter turi bo'yicha filtrlash" id="filter-pills">
+                <button type="button" class="chip-btn is-active" data-filter="all">Barchasi</button>
+                <button type="button" class="chip-btn" data-filter="Gibrid">Gibrid</button>
+                <button type="button" class="chip-btn" data-filter="Tarmoqli">Tarmoqli</button>
+                <button type="button" class="chip-btn" data-filter="Avtonom">Avtonom</button>
+              </div>
+
+              <div class="toolbar-right">
+                <label for="inverter-search" class="sr-only">Inverter qidirish</label>
+                <input
+                  type="search"
+                  id="inverter-search"
+                  class="search-input"
+                  placeholder="Model, seriya yoki manzil bo'yicha qidirish..."
+                >
+                <button type="button" class="chip-btn" id="live-polling-btn">
+                  Jonli rejim: O'chiq
+                </button>
+                <button type="button" class="btn btn-primary" id="open-add-modal-btn">
+                  + Inverter qo'shish
+                </button>
+              </div>
+            </div>
+
+            <!-- Telegram Alert Bar -->
+            <div class="card toolbar-card" id="telegram-alert-card">
+              <div class="toolbar-right">
+                <span class="chip" id="telegram-status-chip">Telegram: tekshirilmoqda...</span>
+                <span class="muted-text" id="telegram-status-note">Muammolar haqida botga avtomatik xabar keladi</span>
+              </div>
+              <div class="toolbar-right">
+                <button type="button" class="btn btn-secondary" id="telegram-detect-btn">
+                  Chat ID ni aniqlash
+                </button>
+                <button type="button" class="btn btn-primary" id="telegram-test-btn">
+                  Test xabar yuborish
+                </button>
+              </div>
+            </div>
+
+            <!-- Inverter Cards Grid -->
+            <div class="grid-3" id="inverters-grid">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-left">
+        <span class="icon-square" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+          </svg>
+        </span>
+        <div>
+          <strong class="brand-name">QuyoshNuri</strong>
+          <p class="footer-note">Quyosh panellari va ko'p turdagi inverterlar monitoring platformasi</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#bosh-sahifa" class="nav-link" data-nav-go="home">Bosh sahifa</a>
+        <a href="#inverterlar" class="nav-link" data-nav-go="types">Inverter turlari</a>
+        <a href="#tahlil" class="nav-link" data-nav-go="analytics">Tahlil</a>
+        <a href="#kabinet" class="nav-link" data-nav-go="cabinet">Kabinet</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Inverter Detail Modal -->
+  <div class="modal-backdrop" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title" hidden>
+    <div class="card modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="chip" id="detail-modal-category"></span>
+          <h3 id="detail-modal-title"></h3>
+          <p class="muted-text" id="detail-modal-subtitle"></p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-icon" id="close-detail-modal" aria-label="Yopish">
+          ✕
+        </button>
+      </div>
+      <div id="detail-modal-body" class="modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="detail-analytics-btn">Alohida tahlil</button>
+        <button type="button" class="btn btn-secondary" id="refresh-telemetry-btn">Ma'lumotni yangilash</button>
+        <button type="button" class="btn btn-primary" id="close-detail-modal-btn">Yopish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Inverter Modal -->
+  <div class="modal-backdrop" id="add-modal" role="dialog" aria-modal="true" aria-labelledby="add-modal-title" hidden>
+    <div class="card modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="chip">Yangi qurilma</span>
+          <h3 id="add-modal-title">Yangi inverter ulash</h3>
+        </div>
+        <button type="button" class="btn btn-secondary btn-icon" id="close-add-modal" aria-label="Yopish">
+          ✕
+        </button>
+      </div>
+      <form id="add-inverter-form" class="login-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="new-brand">Inverter brendi</label>
+            <select id="new-brand" required>
+              <option value="SmartClient (ShineMonitor)">SmartClient (ShineMonitor)</option>
+              <option value="Huawei SUN2000">Huawei SUN2000</option>
+              <option value="Deye SUN-SG04">Deye SUN-SG04</option>
+              <option value="Growatt SPH">Growatt SPH</option>
+              <option value="Fronius Symo GEN24">Fronius Symo GEN24</option>
+              <option value="SMA Sunny Tripower">SMA Sunny Tripower</option>
+              <option value="Victron MultiPlus-II">Victron MultiPlus-II</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="new-type">Turi</label>
+            <select id="new-type" required>
+              <option value="Gibrid">Gibrid</option>
+              <option value="Tarmoqli">Tarmoqli</option>
+              <option value="Avtonom">Avtonom</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="new-serial">Seriya raqami</label>
+            <input type="text" id="new-serial" placeholder="Masalan: INV-2026-099" required>
+          </div>
+          <div class="form-group">
+            <label for="new-power">Nominal quvvat (kW)</label>
+            <input type="number" id="new-power" min="1" max="500" step="0.5" value="15" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="new-inv-login">Inverter logini</label>
+            <input type="text" id="new-inv-login" placeholder="Masalan: huawei_uy" required>
+          </div>
+          <div class="form-group">
+            <label for="new-inv-pass">Inverter paroli</label>
+            <input type="password" id="new-inv-pass" placeholder="Kamida 4 ta belgi" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="new-location">O'rnatilgan manzil</label>
+          <input type="text" id="new-location" placeholder="Masalan: Toshkent, Yunusobod filiali" required>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancel-add-modal">Bekor qilish</button>
+          <button type="submit" class="btn btn-primary">Saqlash va ulash</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Support / Contact Admin Modal -->
+  <div class="modal-backdrop" id="support-modal" role="dialog" aria-modal="true" aria-labelledby="support-modal-title" hidden>
+    <div class="card modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="chip">Texnik yordam</span>
+          <h3 id="support-modal-title">Adminga xabar yozish</h3>
+          <p class="muted-text">Inverterni ulashda yoki saytda muammo bo'lsa yozing — xabaringiz to'g'ridan-to'g'ri Telegram'ga boradi.</p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-icon" id="close-support-modal" aria-label="Yopish">
+          ✕
+        </button>
+      </div>
+      <form id="support-form" class="login-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="support-name">Ismingiz</label>
+            <input type="text" id="support-name" placeholder="Masalan: Jasur" required>
+          </div>
+          <div class="form-group">
+            <label for="support-contact">Telefon yoki Telegram (@username)</label>
+            <input type="text" id="support-contact" placeholder="+998 90 123 45 67" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="support-category">Muammo turi</label>
+          <select id="support-category">
+            <option value="Inverterni ulay olmadim">Inverterni ulay olmadim</option>
+            <option value="SmartClient login/parol muammosi">SmartClient login/parol muammosi</option>
+            <option value="Diagramma yoki ma'lumot xatosi">Diagramma yoki ma'lumot xatosi</option>
+            <option value="Boshqa savol / taklif">Boshqa savol / taklif</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="support-message">Xabar matni</label>
+          <textarea id="support-message" rows="4" class="support-textarea" placeholder="Muammoni qisqacha yozing..." required></textarea>
+        </div>
+        <div id="support-feedback" class="form-feedback" role="status" hidden></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancel-support-modal">Bekor qilish</button>
+          <button type="submit" class="btn btn-primary" id="support-submit-btn">Telegram orqali yuborish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

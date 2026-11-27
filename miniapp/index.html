@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>QuyoshNuri — Admin Mini App</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="miniapp.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Floating Header -->
+    <header class="mini-header">
+      <div class="mini-brand">
+        <span class="icon-sq" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+          </svg>
+        </span>
+        <div>
+          <div class="mini-title">QuyoshNuri Admin</div>
+          <div class="mini-sub" id="mini-admin-sub">Telegram Mini App</div>
+        </div>
+      </div>
+
+      <div class="mini-header-actions">
+        <button type="button" class="btn-circle" id="mini-refresh-btn" aria-label="Yangilash" title="Yangilash">
+          ↻
+        </button>
+        <button type="button" class="btn-circle" id="mini-theme-btn" aria-label="Rejimni almashtirish" title="Tungi / Kunduzgi rejim">
+          ◐
+        </button>
+      </div>
+    </header>
+
+    <main class="mini-main">
+      <!-- TAB 1: Umumiy -->
+      <section class="tab-view" data-tab-view="overview">
+        <div class="stat-grid" id="overview-stats">
+          <!-- Populated by miniapp.js -->
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Tezkor holat</h3>
+            <span class="chip" id="overview-unread-chip">0 yangi xabar</span>
+          </div>
+          <div id="overview-quick-list" class="stack-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: Xabarlar -->
+      <section class="tab-view" data-tab-view="messages" hidden>
+        <div class="card">
+          <div class="card-head">
+            <h3>Foydalanuvchilar xabarlari</h3>
+            <span class="chip" id="messages-count-chip">0 ta</span>
+          </div>
+          <p class="muted">Saytdagi "Yordam / Aloqa" bo'limidan kelgan murojaatlar. Shu yerdan qo'ng'iroq qilishingiz yoki Telegram'da yozishingiz mumkin.</p>
+        </div>
+
+        <div id="messages-list" class="stack-list">
+          <!-- Populated by miniapp.js -->
+        </div>
+      </section>
+
+      <!-- TAB 3: Inverterlar -->
+      <section class="tab-view" data-tab-view="inverters" hidden>
+        <div class="card">
+          <div class="card-head">
+            <h3>Barcha inverterlar</h3>
+            <span class="chip" id="inverters-total-chip">0 kW</span>
+          </div>
+          <p class="muted">Har bir stansiyaning joriy quvvati, harorati va kunlik generatsiyasi.</p>
+        </div>
+
+        <div id="mini-inverters-list" class="stack-list">
+          <!-- Populated by miniapp.js -->
+        </div>
+      </section>
+
+      <!-- TAB 4: Sozlamalar -->
+      <section class="tab-view" data-tab-view="settings" hidden>
+        <form id="mini-settings-form" class="card form-stack">
+          <h3>Tizim sozlamalari</h3>
+
+          <div class="field">
+            <label for="set-tariff">1 kWh narxi (so'm)</label>
+            <input type="number" id="set-tariff" min="1" step="50" required>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="set-temp">Harorat chegarasi (°C)</label>
+              <input type="number" id="set-temp" min="30" max="90" required>
+            </div>
+            <div class="field">
+              <label for="set-battery">Batareya chegarasi (%)</label>
+              <input type="number" id="set-battery" min="5" max="50" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="set-phone">Admin aloqa telefoni</label>
+            <input type="text" id="set-phone" placeholder="+998901234567">
+          </div>
+
+          <label class="toggle-row">
+            <input type="checkbox" id="set-alerts">
+            <span>Avtomatik Telegram ogohlantirishlar</span>
+          </label>
+
+          <button type="submit" class="btn-pri">Sozlamalarni saqlash</button>
+          <div id="settings-feedback" class="feedback" hidden></div>
+        </form>
+
+        <form id="bot-menu-form" class="card form-stack">
+          <h3>Bot menyusiga biriktirish</h3>
+          <p class="muted">Saytingizni HTTPS (masalan, ngrok, Railway yoki domen) ga chiqargach, Mini App manzilini shu yerga yozing:</p>
+          <div class="field">
+            <label for="bot-webapp-url">Mini App HTTPS URL</label>
+            <input type="url" id="bot-webapp-url" placeholder="https://example.com/miniapp/index.html" required>
+          </div>
+          <button type="submit" class="btn-sec">@solar_pane1_bot menyusiga ulash</button>
+          <div id="bot-menu-feedback" class="feedback" hidden></div>
+        </form>
+      </section>
+    </main>
+
+    <!-- Bottom Tab Navigation -->
+    <nav class="bottom-nav" aria-label="Mini App menyusi">
+      <button type="button" class="tab-btn is-active" data-tab="overview">Umumiy</button>
+      <button type="button" class="tab-btn" data-tab="messages">Xabarlar</button>
+      <button type="button" class="tab-btn" data-tab="inverters">Inverterlar</button>
+      <button type="button" class="tab-btn" data-tab="settings">Sozlamalar</button>
+    </nav>
+  </div>
+
+  <script src="miniapp.js"></script>
+</body>
+</html>

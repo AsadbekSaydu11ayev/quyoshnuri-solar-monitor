@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: quyoshnuri-solar-monitor
+    runtime: node
+    plan: free
+    buildCommand: "echo 'No build step needed'"
+    startCommand: "npm start"
+    healthCheckPath: "/api/health"
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: SHINEMONITOR_COMPANY_KEY
+        value: "bnrl_frRFjEz8Mkn"

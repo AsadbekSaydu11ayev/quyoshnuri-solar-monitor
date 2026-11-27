@@ -1,0 +1,13 @@
+{
+  "name": "quyoshnuri-solar-monitor",
+  "version": "1.0.0",
+  "description": "QuyoshNuri — Quyosh panellari, multi-inverter monitoring va Telegram Mini App",
+  "type": "module",
+  "main": "backend/server.mjs",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node backend/server.mjs"
+  }
+}
